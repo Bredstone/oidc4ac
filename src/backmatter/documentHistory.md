@@ -2,8 +2,8 @@
 
 [[ To be removed from the final specification ]]
 
--00 (WG document)
+-00
 
-* turned the proposal into a WG document
+* initial individual submission
 
 * clarified request structure, essential processing, complete-event delivery, Authentication Event consistency, error handling, WebAuthn mapping, and Discovery value advertisements

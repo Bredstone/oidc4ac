@@ -1,7 +1,7 @@
 %%%
 title = "OpenID Connect for Authentication Context 1.0"
 abbrev = "openid-connect-4-authentication-context-1_0"
-workgroup = "connect"
+workgroup = "Individual Submission"
 ipr = "none"
 keyword = ["authentication method", "openid", "authentication context"]
 
@@ -9,7 +9,7 @@ keyword = ["authentication method", "openid", "authentication context"]
     name = "OpenID-Draft"
     value = "openid-connect-4-authentication-context-1_0-00"
     stream = "IETF"
-    status = "standard"
+    status = "informational"
 
 [[author]]
 initials="B."
