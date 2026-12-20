@@ -53,11 +53,11 @@ The following metadata parameters are OPTIONAL and provide additional informatio
 
 `trust_framework_values_supported`
 
-: OPTIONAL. JSON array of strings. Enumerates trust frameworks recognized or supported by the OP for contextual information (*e.g.*, `eIDAS`, `NIST SP 800-63`).
+: OPTIONAL. JSON array of strings. Enumerates trust frameworks recognized or supported by the OP for contextual information (*e.g.*, `eidas`, `NIST SP 800-63`).
 
 `assurance_level_values_supported`
 
-: OPTIONAL. JSON array of strings. Enumerates assurance levels recognized or supported by the OP for contextual information (*e.g.*, `low`, `medium`, `high`). Its values **MUST** correspond to those defined by relevant trust frameworks declared in `trust_framework_values_supported`.
+: OPTIONAL. JSON array of strings. Enumerates assurance levels recognized or supported by the OP for contextual information (*e.g.*, `eidas-loa-low`, `eidas-loa-substantial`, `eidas-loa-high`). Its values **MUST** correspond to those defined by relevant trust frameworks declared in `trust_framework_values_supported`.
 
 `location_types_supported`
 

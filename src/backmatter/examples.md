@@ -13,25 +13,23 @@ The following example represents the complete Authentication Event relied upon f
     {
       "amr_identifier": "pwd",
       "amr_metadata"  : {
-        "iss"            : "https://idp.gov.com",
+        "iss"            : "https://idp.example.com",
         "trust_framework": "eidas",
-        "assurance_level": "low",
+        "assurance_level": "eidas-loa-low",
         "time"           : "2025-09-30T18:23:41Z",
-        "location"       : { "ip_address": "192.0.2.1", "country": "US" }
+        "location"       : { "ip_address": "192.0.2.1", "country": "PT" }
       },
       "amr_properties": {
         "pwd_derivation_algorithm": "argon2id",
-        "pwd_policy_id"           : "govbr-password-v2"
+        "pwd_policy_id"           : "password-policy-v2"
       }
     },
     {
       "amr_identifier": "otp",
       "amr_metadata"  : {
-        "iss"            : "https://authbroker.com",
-        "trust_framework": "custom-broker-framework",
-        "assurance_level": "substantial",
-        "time"           : "2025-09-30T18:23:45Z",
-        "location"       : { "ip_address": "192.0.2.1", "country": "US" }
+        "iss"     : "https://authbroker.example.com",
+        "time"    : "2025-09-30T18:23:45Z",
+        "location": { "ip_address": "192.0.2.1", "country": "PT" }
       },
       "amr_properties": { "otp_length": 6, "otp_algorithm": "TOTP" }
     }
@@ -226,11 +224,15 @@ The following example illustrates an OP metadata document indicating support for
   "pwd_properties_supported": [ "pwd_derivation_algorithm", "pwd_policy_id" ],
   "otp_properties_supported": [ "otp_length", "otp_algorithm" ],
   "face_properties_supported": [ "face_recognition_algorithm", "face_liveness_detection" ],
-  "pwd_derivation_algorithm_values_supported": [ "argon2id", "bcrypt", "scrypt" ],
+  "pwd_derivation_algorithm_values_supported": [ "argon2id", "pbkdf2", "scrypt" ],
   "otp_algorithm_values_supported": [ "TOTP", "HOTP" ],
   "face_recognition_algorithm_values_supported": [ "cnn", "eigenfaces", "fisherfaces" ],
   "trust_framework_values_supported": [ "eidas" ],
-  "assurance_level_values_supported": [ "low", "substantial", "high" ],
+  "assurance_level_values_supported": [
+    "eidas-loa-low",
+    "eidas-loa-substantial",
+    "eidas-loa-high"
+  ],
   "location_types_supported": [ "ip_address", "country" ]
 }
 ```

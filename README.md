@@ -33,7 +33,7 @@ An `amr_details` claim representing multi-factor authentication:
       "amr_metadata": {
         "iss": "https://idp.example.com",
         "trust_framework": "eidas",
-        "assurance_level": "low",
+        "assurance_level": "eidas-loa-low",
         "time": "2025-09-30T18:23:41Z"
       },
       "amr_properties": {
@@ -45,8 +45,6 @@ An `amr_details` claim representing multi-factor authentication:
       "amr_identifier": "otp",
       "amr_metadata": {
         "iss": "https://authbroker.example.com",
-        "trust_framework": "custom-framework",
-        "assurance_level": "substantial",
         "time": "2025-09-30T18:23:45Z"
       },
       "amr_properties": {

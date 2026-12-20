@@ -1228,11 +1228,11 @@ li > p:last-of-type:only-child {
 <thead><tr>
 <td class="left"></td>
 <td class="center">openid-connect-4-authentication-context-</td>
-<td class="right">October 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Vicente, et al.</td>
-<td class="center">Standards Track</td>
+<td class="center">Informational</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1240,10 +1240,10 @@ li > p:last-of-type:only-child {
 <div id="internal-metadata" class="document-information">
 <dl id="identifiers">
 <dt class="label-workgroup">Workgroup:</dt>
-<dd class="workgroup">connect</dd>
+<dd class="workgroup">Individual Submission</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-10-25" class="published">25 October 2026</time>
+<time datetime="2026-12-20" class="published">20 December 2026</time>
     </dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
@@ -1449,7 +1449,15 @@ li > p:last-of-type:only-child {
             <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-implementation-and-interope" class="internal xref">Implementation and Interoperability</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
-            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
+                <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
+                <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
             <p id="section-toc.1-1.10.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-examples" class="internal xref">Examples</a></p>
@@ -1618,14 +1626,14 @@ li > p:last-of-type:only-child {
     {
       "amr_identifier": "pwd",
       "amr_metadata"  : {
-        "iss"            : "https://idp.gov.com",
+        "iss"            : "https://idp.example.com",
         "trust_framework": "eidas",
-        "assurance_level": "low",
+        "assurance_level": "eidas-loa-low",
         "time"           : "2025-09-30T18:23:41Z"
       },
       "amr_properties": {
         "pwd_derivation_algorithm": "argon2id",
-        "pwd_policy_id"           : "govbr-password-v2"
+        "pwd_policy_id"           : "password-policy-v2"
       }
     }
   ]
@@ -1998,7 +2006,7 @@ li > p:last-of-type:only-child {
           <h4 id="name-webauthn-and-passkeys-pop">
 <a href="#section-2.2.3" class="section-number selfRef">2.2.3. </a><a href="#name-webauthn-and-passkeys-pop" class="section-name selfRef">WebAuthn and Passkeys (<code>pop</code>)</a>
           </h4>
-<p id="section-2.2.3-1">A successfully verified WebAuthn assertion <span class="bcp14">MAY</span> be represented using the <code>pop</code> Authentication Method Identifier. The OP <span class="bcp14">MUST NOT</span> represent a WebAuthn assertion as <code>hwk</code> or <code>swk</code> unless it possesses trustworthy evidence supporting the corresponding key-protection classification. Backup eligibility, backup state, authenticator attachment, or an unattested AAGUID are insufficient by themselves. A non-backup-eligible credential does not by itself prove hardware protection, and software protection <span class="bcp14">MUST NOT</span> be inferred merely because hardware protection was not proven.<a href="#section-2.2.3-1" class="pilcrow">¶</a></p>
+<p id="section-2.2.3-1">A successfully verified WebAuthn assertion <span class="bcp14">MAY</span> be represented using the <code>pop</code> Authentication Method Identifier. OpenID Connect EAP ACR Values 1.0 <span>[<a href="#OpenID.EAP" class="cite xref">OpenID.EAP</a>]</span> also defines <code>pop</code> for keys whose hardware or software protection is unspecified. The OP <span class="bcp14">MUST NOT</span> represent a WebAuthn assertion as <code>hwk</code> or <code>swk</code> unless it possesses trustworthy evidence supporting the corresponding key-protection classification. Backup eligibility, backup state, authenticator attachment, or an unattested AAGUID are insufficient by themselves. A non-backup-eligible credential does not by itself prove hardware protection, and software protection <span class="bcp14">MUST NOT</span> be inferred merely because hardware protection was not proven.<a href="#section-2.2.3-1" class="pilcrow">¶</a></p>
 <p id="section-2.2.3-2">WebAuthn credential identifiers, public keys, attestation material, and AAGUIDs <span class="bcp14">SHOULD</span> be omitted unless necessary and permitted by applicable disclosure policy. Any disclosed credential reference <span class="bcp14">MUST</span> follow the pairwise and opacity requirements defined for key identifiers in the <code>hwk</code> and <code>swk</code> profiles.<a href="#section-2.2.3-2" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -2091,12 +2099,24 @@ li > p:last-of-type:only-child {
                 <li class="normal" id="section-2.2.4-2.14.2.5">
                   <p id="section-2.2.4-2.14.2.5.1"><code>fips_140_2_level_4</code>: Compliant with FIPS 140-2 Level 4.<a href="#section-2.2.4-2.14.2.5.1" class="pilcrow">¶</a></p>
 </li>
+                <li class="normal" id="section-2.2.4-2.14.2.6">
+                  <p id="section-2.2.4-2.14.2.6.1"><code>fips_140_3_level_1</code>: Compliant with FIPS 140-3 Level 1.<a href="#section-2.2.4-2.14.2.6.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-2.2.4-2.14.2.7">
+                  <p id="section-2.2.4-2.14.2.7.1"><code>fips_140_3_level_2</code>: Compliant with FIPS 140-3 Level 2.<a href="#section-2.2.4-2.14.2.7.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-2.2.4-2.14.2.8">
+                  <p id="section-2.2.4-2.14.2.8.1"><code>fips_140_3_level_3</code>: Compliant with FIPS 140-3 Level 3.<a href="#section-2.2.4-2.14.2.8.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-2.2.4-2.14.2.9">
+                  <p id="section-2.2.4-2.14.2.9.1"><code>fips_140_3_level_4</code>: Compliant with FIPS 140-3 Level 4.<a href="#section-2.2.4-2.14.2.9.1" class="pilcrow">¶</a></p>
+</li>
               </ul>
 </dd>
             <dd class="break"></dd>
 <dt id="section-2.2.4-2.15"><code>hwk_cert_subject</code></dt>
             <dd style="margin-left: 1.5em" id="section-2.2.4-2.16">
-              <p id="section-2.2.4-2.16.1">OPTIONAL. A string representing the subject distinguished name (DN) of the X.509 certificate associated with the hardware key, if applicable.<a href="#section-2.2.4-2.16.1" class="pilcrow">¶</a></p>
+              <p id="section-2.2.4-2.16.1">OPTIONAL. A string representing the subject distinguished name (DN) of the X.509 certificate associated with the hardware key, if applicable. This value can contain personal data, such as the holder's name or a national identification number. It <span class="bcp14">SHOULD</span> be omitted unless it is necessary for the RP's stated purpose.<a href="#section-2.2.4-2.16.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 <dt id="section-2.2.4-2.17"><code>hwk_cert_issuer</code></dt>
@@ -2106,7 +2126,7 @@ li > p:last-of-type:only-child {
             <dd class="break"></dd>
 <dt id="section-2.2.4-2.19"><code>hwk_cert_serial_number</code></dt>
             <dd style="margin-left: 1.5em" id="section-2.2.4-2.20">
-              <p id="section-2.2.4-2.20.1">OPTIONAL. A string representing the serial number of the X.509 certificate associated with the hardware key, if applicable.<a href="#section-2.2.4-2.20.1" class="pilcrow">¶</a></p>
+              <p id="section-2.2.4-2.20.1">OPTIONAL. A string representing the serial number of the X.509 certificate associated with the hardware key, if applicable. Combined with the issuer, this value identifies the same certificate across RPs. It <span class="bcp14">SHOULD</span> be omitted unless it is necessary for the RP's stated purpose.<a href="#section-2.2.4-2.20.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 <dt id="section-2.2.4-2.21"><code>hwk_cert_valid_from</code></dt>
@@ -2702,12 +2722,24 @@ li > p:last-of-type:only-child {
                 <li class="normal" id="section-2.2.12-2.14.2.5">
                   <p id="section-2.2.12-2.14.2.5.1"><code>fips_140_2_level_4</code>: Compliant with FIPS 140-2 Level 4.<a href="#section-2.2.12-2.14.2.5.1" class="pilcrow">¶</a></p>
 </li>
+                <li class="normal" id="section-2.2.12-2.14.2.6">
+                  <p id="section-2.2.12-2.14.2.6.1"><code>fips_140_3_level_1</code>: Compliant with FIPS 140-3 Level 1.<a href="#section-2.2.12-2.14.2.6.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-2.2.12-2.14.2.7">
+                  <p id="section-2.2.12-2.14.2.7.1"><code>fips_140_3_level_2</code>: Compliant with FIPS 140-3 Level 2.<a href="#section-2.2.12-2.14.2.7.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-2.2.12-2.14.2.8">
+                  <p id="section-2.2.12-2.14.2.8.1"><code>fips_140_3_level_3</code>: Compliant with FIPS 140-3 Level 3.<a href="#section-2.2.12-2.14.2.8.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-2.2.12-2.14.2.9">
+                  <p id="section-2.2.12-2.14.2.9.1"><code>fips_140_3_level_4</code>: Compliant with FIPS 140-3 Level 4.<a href="#section-2.2.12-2.14.2.9.1" class="pilcrow">¶</a></p>
+</li>
               </ul>
 </dd>
             <dd class="break"></dd>
 <dt id="section-2.2.12-2.15"><code>swk_cert_subject</code></dt>
             <dd style="margin-left: 1.5em" id="section-2.2.12-2.16">
-              <p id="section-2.2.12-2.16.1">OPTIONAL. A string representing the subject distinguished name (DN) of the X.509 certificate associated with the software key, if applicable.<a href="#section-2.2.12-2.16.1" class="pilcrow">¶</a></p>
+              <p id="section-2.2.12-2.16.1">OPTIONAL. A string representing the subject distinguished name (DN) of the X.509 certificate associated with the software key, if applicable. This value can contain personal data, such as the holder's name or a national identification number. It <span class="bcp14">SHOULD</span> be omitted unless it is necessary for the RP's stated purpose.<a href="#section-2.2.12-2.16.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 <dt id="section-2.2.12-2.17"><code>swk_cert_issuer</code></dt>
@@ -2717,7 +2749,7 @@ li > p:last-of-type:only-child {
             <dd class="break"></dd>
 <dt id="section-2.2.12-2.19"><code>swk_cert_serial_number</code></dt>
             <dd style="margin-left: 1.5em" id="section-2.2.12-2.20">
-              <p id="section-2.2.12-2.20.1">OPTIONAL. A string representing the serial number of the X.509 certificate associated with the software key, if applicable.<a href="#section-2.2.12-2.20.1" class="pilcrow">¶</a></p>
+              <p id="section-2.2.12-2.20.1">OPTIONAL. A string representing the serial number of the X.509 certificate associated with the software key, if applicable. Combined with the issuer, this value identifies the same certificate across RPs. It <span class="bcp14">SHOULD</span> be omitted unless it is necessary for the RP's stated purpose.<a href="#section-2.2.12-2.20.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 <dt id="section-2.2.12-2.21"><code>swk_cert_valid_from</code></dt>
@@ -3258,12 +3290,12 @@ li > p:last-of-type:only-child {
           <dd class="break"></dd>
 <dt id="section-5.2-6.7"><code>trust_framework_values_supported</code></dt>
           <dd style="margin-left: 1.5em" id="section-5.2-6.8">
-            <p id="section-5.2-6.8.1">OPTIONAL. JSON array of strings. Enumerates trust frameworks recognized or supported by the OP for contextual information (<em>e.g.</em>, <code>eIDAS</code>, <code>NIST SP 800-63</code>).<a href="#section-5.2-6.8.1" class="pilcrow">¶</a></p>
+            <p id="section-5.2-6.8.1">OPTIONAL. JSON array of strings. Enumerates trust frameworks recognized or supported by the OP for contextual information (<em>e.g.</em>, <code>eidas</code>, <code>NIST SP 800-63</code>).<a href="#section-5.2-6.8.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-5.2-6.9"><code>assurance_level_values_supported</code></dt>
           <dd style="margin-left: 1.5em" id="section-5.2-6.10">
-            <p id="section-5.2-6.10.1">OPTIONAL. JSON array of strings. Enumerates assurance levels recognized or supported by the OP for contextual information (<em>e.g.</em>, <code>low</code>, <code>medium</code>, <code>high</code>). Its values <span class="bcp14">MUST</span> correspond to those defined by relevant trust frameworks declared in <code>trust_framework_values_supported</code>.<a href="#section-5.2-6.10.1" class="pilcrow">¶</a></p>
+            <p id="section-5.2-6.10.1">OPTIONAL. JSON array of strings. Enumerates assurance levels recognized or supported by the OP for contextual information (<em>e.g.</em>, <code>eidas-loa-low</code>, <code>eidas-loa-substantial</code>, <code>eidas-loa-high</code>). Its values <span class="bcp14">MUST</span> correspond to those defined by relevant trust frameworks declared in <code>trust_framework_values_supported</code>.<a href="#section-5.2-6.10.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-5.2-6.11"><code>location_types_supported</code></dt>
@@ -3383,79 +3415,95 @@ li > p:last-of-type:only-child {
 </section>
 </div>
 <section id="section-9">
-      <h2 id="name-normative-references">
-<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+      <h2 id="name-references">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-references" class="section-name selfRef">References</a>
       </h2>
+<section id="section-9.1">
+        <h3 id="name-normative-references">
+<a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+        </h3>
 <dl class="references">
 <dt id="OpenID.Core">[OpenID.Core]</dt>
-      <dd>
-<span class="refAuthor">Sakimura, N.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">Jones, M.</span>, <span class="refAuthor">de Medeiros, B.</span>, and <span class="refAuthor">C. Mortimore</span>, <span class="refTitle">"OpenID Connect Core 1.0 incorporating errata set 1"</span>, <time datetime="2014-11-08" class="refDate">8 November 2014</time>, <span>&lt;<a href="http://openid.net/specs/openid-connect-core-1_0.html">http://openid.net/specs/openid-connect-core-1_0.html</a>&gt;</span>. </dd>
+        <dd>
+<span class="refAuthor">Sakimura, N.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">Jones, M.</span>, <span class="refAuthor">de Medeiros, B.</span>, and <span class="refAuthor">C. Mortimore</span>, <span class="refTitle">"OpenID Connect Core 1.0 incorporating errata set 2"</span>, <time datetime="2023-12-15" class="refDate">15 December 2023</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-core-1_0.html">https://openid.net/specs/openid-connect-core-1_0.html</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="OpenID.Discovery">[OpenID.Discovery]</dt>
-      <dd>
-<span class="refAuthor">Sakimura, N.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">de Medeiros, B.</span>, and <span class="refAuthor">E. Jay</span>, <span class="refTitle">"OpenID Connect Discovery 1.0 incorporating errata set 1"</span>, <time datetime="2014-11-08" class="refDate">8 November 2014</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-discovery-1_0.html">https://openid.net/specs/openid-connect-discovery-1_0.html</a>&gt;</span>. </dd>
+        <dd>
+<span class="refAuthor">Sakimura, N.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">Jones, M.</span>, and <span class="refAuthor">E. Jay</span>, <span class="refTitle">"OpenID Connect Discovery 1.0 incorporating errata set 2"</span>, <time datetime="2023-12-15" class="refDate">15 December 2023</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-discovery-1_0.html">https://openid.net/specs/openid-connect-discovery-1_0.html</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="OpenID.UnmetAuthn">[OpenID.UnmetAuthn]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Lodderstedt, T.</span>, <span class="refTitle">"OpenID Connect Core Error Code unmet_authentication_requirements"</span>, <time datetime="2022-11-17" class="refDate">17 November 2022</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-unmet-authentication-requirements-1_0-final.html">https://openid.net/specs/openid-connect-unmet-authentication-requirements-1_0-final.html</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc2119">https://www.rfc-editor.org/info/rfc2119</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC3339">[RFC3339]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Klyne, G.</span> and <span class="refAuthor">C. Newman</span>, <span class="refTitle">"Date and Time on the Internet: Timestamps"</span>, <span class="seriesInfo">RFC 3339</span>, <span class="seriesInfo">DOI 10.17487/RFC3339</span>, <time datetime="2002-07" class="refDate">July 2002</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc3339">https://www.rfc-editor.org/info/rfc3339</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC4226">[RFC4226]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">M'Raihi, D.</span>, <span class="refAuthor">Bellare, M.</span>, <span class="refAuthor">Hoornaert, F.</span>, <span class="refAuthor">Naccache, D.</span>, and <span class="refAuthor">O. Ranen</span>, <span class="refTitle">"HOTP: An HMAC-Based One-Time Password Algorithm"</span>, <span class="seriesInfo">RFC 4226</span>, <span class="seriesInfo">DOI 10.17487/RFC4226</span>, <time datetime="2005-12" class="refDate">December 2005</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc4226">https://www.rfc-editor.org/info/rfc4226</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC6238">[RFC6238]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">M'Raihi, D.</span>, <span class="refAuthor">Machani, S.</span>, <span class="refAuthor">Pei, M.</span>, and <span class="refAuthor">J. Rydell</span>, <span class="refTitle">"TOTP: Time-Based One-Time Password Algorithm"</span>, <span class="seriesInfo">RFC 6238</span>, <span class="seriesInfo">DOI 10.17487/RFC6238</span>, <time datetime="2011-05" class="refDate">May 2011</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc6238">https://www.rfc-editor.org/info/rfc6238</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC6749">[RFC6749]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Hardt, D., Ed.</span>, <span class="refTitle">"The OAuth 2.0 Authorization Framework"</span>, <span class="seriesInfo">RFC 6749</span>, <span class="seriesInfo">DOI 10.17487/RFC6749</span>, <time datetime="2012-10" class="refDate">October 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc6749">https://www.rfc-editor.org/info/rfc6749</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC7515">[RFC7515]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Bradley, J.</span>, and <span class="refAuthor">N. Sakimura</span>, <span class="refTitle">"JSON Web Signature (JWS)"</span>, <span class="seriesInfo">RFC 7515</span>, <span class="seriesInfo">DOI 10.17487/RFC7515</span>, <time datetime="2015-05" class="refDate">May 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7515">https://www.rfc-editor.org/info/rfc7515</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC7516">[RFC7516]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Jones, M.</span> and <span class="refAuthor">J. Hildebrand</span>, <span class="refTitle">"JSON Web Encryption (JWE)"</span>, <span class="seriesInfo">RFC 7516</span>, <span class="seriesInfo">DOI 10.17487/RFC7516</span>, <time datetime="2015-05" class="refDate">May 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7516">https://www.rfc-editor.org/info/rfc7516</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC7519">[RFC7519]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Bradley, J.</span>, and <span class="refAuthor">N. Sakimura</span>, <span class="refTitle">"JSON Web Token (JWT)"</span>, <span class="seriesInfo">RFC 7519</span>, <span class="seriesInfo">DOI 10.17487/RFC7519</span>, <time datetime="2015-05" class="refDate">May 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7519">https://www.rfc-editor.org/info/rfc7519</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC7914">[RFC7914]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Percival, C.</span> and <span class="refAuthor">S. Josefsson</span>, <span class="refTitle">"The scrypt Password-Based Key Derivation Function"</span>, <span class="seriesInfo">RFC 7914</span>, <span class="seriesInfo">DOI 10.17487/RFC7914</span>, <time datetime="2016-08" class="refDate">August 2016</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7914">https://www.rfc-editor.org/info/rfc7914</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8018">[RFC8018]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Moriarty, K., Ed.</span>, <span class="refAuthor">Kaliski, B.</span>, and <span class="refAuthor">A. Rusch</span>, <span class="refTitle">"PKCS #5: Password-Based Cryptography Specification Version 2.1"</span>, <span class="seriesInfo">RFC 8018</span>, <span class="seriesInfo">DOI 10.17487/RFC8018</span>, <time datetime="2017-01" class="refDate">January 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8018">https://www.rfc-editor.org/info/rfc8018</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8174">[RFC8174]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8174">https://www.rfc-editor.org/info/rfc8174</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8176">[RFC8176]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Hunt, P.</span>, and <span class="refAuthor">A. Nadalin</span>, <span class="refTitle">"Authentication Method Reference Values"</span>, <span class="seriesInfo">RFC 8176</span>, <span class="seriesInfo">DOI 10.17487/RFC8176</span>, <time datetime="2017-06" class="refDate">June 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8176">https://www.rfc-editor.org/info/rfc8176</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9106">[RFC9106]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Biryukov, A.</span>, <span class="refAuthor">Dinu, D.</span>, <span class="refAuthor">Khovratovich, D.</span>, and <span class="refAuthor">S. Josefsson</span>, <span class="refTitle">"Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications"</span>, <span class="seriesInfo">RFC 9106</span>, <span class="seriesInfo">DOI 10.17487/RFC9106</span>, <time datetime="2021-09" class="refDate">September 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9106">https://www.rfc-editor.org/info/rfc9106</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="eIDAS">[eIDAS]</dt>
-    <dd>
+      <dd>
 <span class="refAuthor">European Parliament</span>, <span class="refTitle">"REGULATION (EU) No 910/2014 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL on electronic identification and trust services for electronic transactions in the internal market and repealing Directive 1999/93/EC"</span>, <time datetime="2014-07-23" class="refDate">23 July 2014</time>, <span>&lt;<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32014R0910">https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32014R0910</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
+</section>
+<section id="section-9.2">
+        <h3 id="name-informative-references">
+<a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+        </h3>
+<dl class="references">
+<dt id="OpenID.EAP">[OpenID.EAP]</dt>
+      <dd>
+<span class="refAuthor">Jones, M.</span>, <span class="refTitle">"OpenID Connect Extended Authentication Profile (EAP) ACR Values 1.0"</span>, <time datetime="2025-06-15" class="refDate">15 June 2025</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-eap-acr-values-1_0-final.html">https://openid.net/specs/openid-connect-eap-acr-values-1_0-final.html</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
 </section>
 <div id="sec-examples">
 <section id="appendix-A">
@@ -3476,25 +3524,23 @@ li > p:last-of-type:only-child {
     {
       "amr_identifier": "pwd",
       "amr_metadata"  : {
-        "iss"            : "https://idp.gov.com",
+        "iss"            : "https://idp.example.com",
         "trust_framework": "eidas",
-        "assurance_level": "low",
+        "assurance_level": "eidas-loa-low",
         "time"           : "2025-09-30T18:23:41Z",
-        "location"       : { "ip_address": "192.0.2.1", "country": "US" }
+        "location"       : { "ip_address": "192.0.2.1", "country": "PT" }
       },
       "amr_properties": {
         "pwd_derivation_algorithm": "argon2id",
-        "pwd_policy_id"           : "govbr-password-v2"
+        "pwd_policy_id"           : "password-policy-v2"
       }
     },
     {
       "amr_identifier": "otp",
       "amr_metadata"  : {
-        "iss"            : "https://authbroker.com",
-        "trust_framework": "custom-broker-framework",
-        "assurance_level": "substantial",
-        "time"           : "2025-09-30T18:23:45Z",
-        "location"       : { "ip_address": "192.0.2.1", "country": "US" }
+        "iss"     : "https://authbroker.example.com",
+        "time"    : "2025-09-30T18:23:45Z",
+        "location": { "ip_address": "192.0.2.1", "country": "PT" }
       },
       "amr_properties": { "otp_length": 6, "otp_algorithm": "TOTP" }
     }
@@ -3721,11 +3767,15 @@ error_description=The requested authentication requirements could not be satisfi
   "pwd_properties_supported": [ "pwd_derivation_algorithm", "pwd_policy_id" ],
   "otp_properties_supported": [ "otp_length", "otp_algorithm" ],
   "face_properties_supported": [ "face_recognition_algorithm", "face_liveness_detection" ],
-  "pwd_derivation_algorithm_values_supported": [ "argon2id", "bcrypt", "scrypt" ],
+  "pwd_derivation_algorithm_values_supported": [ "argon2id", "pbkdf2", "scrypt" ],
   "otp_algorithm_values_supported": [ "TOTP", "HOTP" ],
   "face_recognition_algorithm_values_supported": [ "cnn", "eigenfaces", "fisherfaces" ],
   "trust_framework_values_supported": [ "eidas" ],
-  "assurance_level_values_supported": [ "low", "substantial", "high" ],
+  "assurance_level_values_supported": [
+    "eidas-loa-low",
+    "eidas-loa-substantial",
+    "eidas-loa-high"
+  ],
   "location_types_supported": [ "ip_address", "country" ]
 }
 </pre><a href="#appendix-A.3-2" class="pilcrow">¶</a>
@@ -3739,7 +3789,7 @@ error_description=The requested authentication requirements could not be satisfi
       <h2 id="name-notices">
 <a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-notices" class="section-name selfRef">Notices</a>
       </h2>
-<p id="appendix-B-1">Copyright (c) 2019 The OpenID Foundation.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<p id="appendix-B-1">Copyright (c) 2026 The OpenID Foundation.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
 <p id="appendix-B-2">The OpenID Foundation (OIDF) grants to any Contributor, developer, implementer, or other interested party a non-exclusive, royalty free, worldwide copyright license to reproduce, prepare derivative works from, distribute, perform and display, this Implementers Draft or Final Specification solely for the purposes of (i) developing specifications, and (ii) implementing Implementers Drafts and Final Specifications based on such documents, provided that attribution be made to the OIDF as the source of the material, but that such attribution does not indicate an endorsement by the OIDF.<a href="#appendix-B-2" class="pilcrow">¶</a></p>
 <p id="appendix-B-3">The technology described in this specification was made available from contributions from various sources, including members of the OpenID Foundation and others. Although the OpenID Foundation has taken steps to help ensure that the technology is available for distribution, it takes no position regarding the validity or scope of any intellectual property or other rights that might be claimed to pertain to the implementation or use of the technology described in this specification or the extent to which any license under such rights might or might not be available; neither does it represent that it has made any independent effort to identify any such rights. The OpenID Foundation and the contributors to this specification make no (and hereby expressly disclaim any) warranties (express, implied, or otherwise), including implied warranties of merchantability, non-infringement, fitness for a particular purpose, or title, related to this specification, and the entire risk as to implementing this specification is assumed by the implementer. The OpenID Intellectual Property Rights policy requires contributors to offer a patent promise not to assert certain patent claims against other contributors and against implementers. The OpenID Foundation invites any interested party to bring to its attention any copyrights, patents, patent applications, or other proprietary rights that may cover technology that may be required to practice this specification.<a href="#appendix-B-3" class="pilcrow">¶</a></p>
 </section>
@@ -3758,10 +3808,10 @@ error_description=The requested authentication requirements could not be satisfi
 <a href="#appendix-D" class="section-number selfRef">Appendix D. </a><a href="#name-document-history" class="section-name selfRef">Document History</a>
       </h2>
 <p id="appendix-D-1">[[ To be removed from the final specification ]]<a href="#appendix-D-1" class="pilcrow">¶</a></p>
-<p id="appendix-D-2">-00 (WG document)<a href="#appendix-D-2" class="pilcrow">¶</a></p>
+<p id="appendix-D-2">-00<a href="#appendix-D-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-D-3.1">
-          <p id="appendix-D-3.1.1">turned the proposal into a WG document<a href="#appendix-D-3.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-3.1.1">initial individual submission<a href="#appendix-D-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-D-3.2">
           <p id="appendix-D-3.2.1">clarified request structure, essential processing, complete-event delivery, Authentication Event consistency, error handling, WebAuthn mapping, and Discovery value advertisements<a href="#appendix-D-3.2.1" class="pilcrow">¶</a></p>

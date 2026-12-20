@@ -27,14 +27,14 @@ The following non-normative example illustrates an `amr_details` Claim represent
     {
       "amr_identifier": "pwd",
       "amr_metadata"  : {
-        "iss"            : "https://idp.gov.com",
+        "iss"            : "https://idp.example.com",
         "trust_framework": "eidas",
-        "assurance_level": "low",
+        "assurance_level": "eidas-loa-low",
         "time"           : "2025-09-30T18:23:41Z"
       },
       "amr_properties": {
         "pwd_derivation_algorithm": "argon2id",
-        "pwd_policy_id"           : "govbr-password-v2"
+        "pwd_policy_id"           : "password-policy-v2"
       }
     }
   ]
@@ -299,7 +299,7 @@ Fingerprint Recognition methods involve the use of fingerprint patterns to authe
 
 ### WebAuthn and Passkeys (`pop`)
 
-A successfully verified WebAuthn assertion **MAY** be represented using the `pop` Authentication Method Identifier. The OP **MUST NOT** represent a WebAuthn assertion as `hwk` or `swk` unless it possesses trustworthy evidence supporting the corresponding key-protection classification. Backup eligibility, backup state, authenticator attachment, or an unattested AAGUID are insufficient by themselves. A non-backup-eligible credential does not by itself prove hardware protection, and software protection **MUST NOT** be inferred merely because hardware protection was not proven.
+A successfully verified WebAuthn assertion **MAY** be represented using the `pop` Authentication Method Identifier. OpenID Connect EAP ACR Values 1.0 [@OpenID.EAP] also defines `pop` for keys whose hardware or software protection is unspecified. The OP **MUST NOT** represent a WebAuthn assertion as `hwk` or `swk` unless it possesses trustworthy evidence supporting the corresponding key-protection classification. Backup eligibility, backup state, authenticator attachment, or an unattested AAGUID are insufficient by themselves. A non-backup-eligible credential does not by itself prove hardware protection, and software protection **MUST NOT** be inferred merely because hardware protection was not proven.
 
 WebAuthn credential identifiers, public keys, attestation material, and AAGUIDs **SHOULD** be omitted unless necessary and permitted by applicable disclosure policy. Any disclosed credential reference **MUST** follow the pairwise and opacity requirements defined for key identifiers in the `hwk` and `swk` profiles.
 
@@ -364,9 +364,17 @@ Hardware Secured Key Proof-of-Possession methods involve the use of cryptographi
 
     - `fips_140_2_level_4`: Compliant with FIPS 140-2 Level 4.
 
+    - `fips_140_3_level_1`: Compliant with FIPS 140-3 Level 1.
+
+    - `fips_140_3_level_2`: Compliant with FIPS 140-3 Level 2.
+
+    - `fips_140_3_level_3`: Compliant with FIPS 140-3 Level 3.
+
+    - `fips_140_3_level_4`: Compliant with FIPS 140-3 Level 4.
+
 `hwk_cert_subject`
 
-: OPTIONAL. A string representing the subject distinguished name (DN) of the X.509 certificate associated with the hardware key, if applicable.
+: OPTIONAL. A string representing the subject distinguished name (DN) of the X.509 certificate associated with the hardware key, if applicable. This value can contain personal data, such as the holder's name or a national identification number. It **SHOULD** be omitted unless it is necessary for the RP's stated purpose.
 
 `hwk_cert_issuer`
 
@@ -374,7 +382,7 @@ Hardware Secured Key Proof-of-Possession methods involve the use of cryptographi
 
 `hwk_cert_serial_number`
 
-: OPTIONAL. A string representing the serial number of the X.509 certificate associated with the hardware key, if applicable.
+: OPTIONAL. A string representing the serial number of the X.509 certificate associated with the hardware key, if applicable. Combined with the issuer, this value identifies the same certificate across RPs. It **SHOULD** be omitted unless it is necessary for the RP's stated purpose.
 
 `hwk_cert_valid_from`
 
@@ -775,9 +783,17 @@ Similar to Hardware Secured Key methods, Software Secured Key Proof-of-Possessio
 
     - `fips_140_2_level_4`: Compliant with FIPS 140-2 Level 4.
 
+    - `fips_140_3_level_1`: Compliant with FIPS 140-3 Level 1.
+
+    - `fips_140_3_level_2`: Compliant with FIPS 140-3 Level 2.
+
+    - `fips_140_3_level_3`: Compliant with FIPS 140-3 Level 3.
+
+    - `fips_140_3_level_4`: Compliant with FIPS 140-3 Level 4.
+
 `swk_cert_subject`
 
-: OPTIONAL. A string representing the subject distinguished name (DN) of the X.509 certificate associated with the software key, if applicable.
+: OPTIONAL. A string representing the subject distinguished name (DN) of the X.509 certificate associated with the software key, if applicable. This value can contain personal data, such as the holder's name or a national identification number. It **SHOULD** be omitted unless it is necessary for the RP's stated purpose.
 
 `swk_cert_issuer`
 
@@ -785,7 +801,7 @@ Similar to Hardware Secured Key methods, Software Secured Key Proof-of-Possessio
 
 `swk_cert_serial_number`
 
-: OPTIONAL. A string representing the serial number of the X.509 certificate associated with the software key, if applicable.
+: OPTIONAL. A string representing the serial number of the X.509 certificate associated with the software key, if applicable. Combined with the issuer, this value identifies the same certificate across RPs. It **SHOULD** be omitted unless it is necessary for the RP's stated purpose.
 
 `swk_cert_valid_from`
 
