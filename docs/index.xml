@@ -1616,7 +1616,7 @@ error_description=The requested authentication requirements could not be satisfi
 </section>
 
 <section anchor="Acknowledgements"><name>Acknowledgements</name>
-<t>The authors wish to acknowledge the contributions of the following individuals to the development of this specification: Frederik Krogsdal Jacobsen, and Andy Barlow. Their feedback and insights were included in the final version of this document.</t>
+<t>The authors wish to acknowledge the contributions of the following individuals to the development of this specification: Frederik Krogsdal Jacobsen and Andy Barlow. Their feedback and insights were included in the final version of this document.</t>
 </section>
 
 <section anchor="document-history"><name>Document History</name>
@@ -1627,6 +1627,8 @@ error_description=The requested authentication requirements could not be satisfi
 <li><t>initial individual submission</t>
 </li>
 <li><t>clarified request structure, essential processing, complete-event delivery, Authentication Event consistency, error handling, WebAuthn mapping, and Discovery value advertisements</t>
+</li>
+<li><t>made examples consistent, added FIPS 140-3 security levels, added privacy guidance for certificate subject and serial number values, and updated references</t>
 </li>
 </ul>
 </section>
